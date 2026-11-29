@@ -1,5 +1,15 @@
 version: "3.9"
 
+# ── Agentic Commerce — Docker Compose ────────────────────────────────────────
+# Designed to co-exist with other apps (LMS, etc.) on the same VPS.
+# We do NOT bind ports 80/443 — the host nginx handles all traffic.
+#
+# Internal ports exposed to host (pick ones that don't conflict):
+#   Backend  → localhost:8001  (host nginx proxies /api/ here)
+#   Frontend → localhost:3001  (host nginx proxies / here)
+#
+# To use a different port, set BACKEND_PORT / FRONTEND_PORT in .env
+
 services:
 
   # ── FastAPI Backend ──────────────────────────────────────────────────────────
@@ -13,10 +23,10 @@ services:
     environment:
       - DATABASE_URL=sqlite:////app/db/merchant.db
     volumes:
-      - db_data:/app/db          # Persistent SQLite
-      - ./models:/app/models:ro  # ML models (read-only)
-    expose:
-      - "8000"
+      - db_data:/app/db          # Persistent SQLite — survives rebuilds
+      - ./models:/app/models:ro  # ML models (read-only mount)
+    ports:
+      - "${BACKEND_PORT:-8001}:8000"   # host:container
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 30s
@@ -24,42 +34,22 @@ services:
       retries: 3
       start_period: 20s
 
-  # ── React Frontend ───────────────────────────────────────────────────────────
+  # ── React Frontend (nginx-served static build) ───────────────────────────────
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
       args:
-        # This makes the frontend call /api/ paths which nginx proxies to backend
+        # Empty = same-origin; host nginx proxies /api/ to backend
         VITE_API_URL: ""
     container_name: agentic-frontend
     restart: unless-stopped
-    expose:
-      - "80"
+    ports:
+      - "${FRONTEND_PORT:-3001}:80"    # host:container
     depends_on:
       backend:
         condition: service_healthy
 
-  # ── Nginx Reverse Proxy ──────────────────────────────────────────────────────
-  nginx:
-    image: nginx:1.25-alpine
-    container_name: agentic-nginx
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"           # For when you add SSL / certbot
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-      - certbot_www:/var/www/certbot:ro        # For Let's Encrypt
-      - certbot_conf:/etc/letsencrypt:ro       # For Let's Encrypt
-    depends_on:
-      - backend
-      - frontend
-
 volumes:
   db_data:
-    driver: local
-  certbot_www:
-    driver: local
-  certbot_conf:
     driver: local

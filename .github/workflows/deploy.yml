@@ -1,4 +1,4 @@
-name: Deploy to Oracle VPS
+name: Deploy Agentic Commerce to Oracle VPS
 
 on:
   push:
@@ -21,47 +21,57 @@ jobs:
           port: ${{ secrets.VPS_PORT || '22' }}
           script: |
             set -e
-            echo "🚀 Starting deployment of Agentic Commerce..."
+            echo "🚀 Deploying Agentic Commerce..."
 
-            # ── Go to project directory ───────────────────────────────────────
+            # ── Go to / clone project ─────────────────────────────────────────
             PROJECT_DIR=~/Agentic_Commerce
-            if [ ! -d "$PROJECT_DIR" ]; then
-              echo "📥 First-time clone..."
+            if [ ! -d "$PROJECT_DIR/.git" ]; then
+              echo "📥 First-time setup: cloning repo..."
               git clone https://github.com/atharvgarg18/Agentic_Commerce.git "$PROJECT_DIR"
             fi
             cd "$PROJECT_DIR"
 
-            # ── Pull latest code ──────────────────────────────────────────────
-            echo "⬇️  Pulling latest from main..."
+            # ── Pull latest ───────────────────────────────────────────────────
+            echo "⬇️  Pulling latest code from main..."
             git fetch origin main
             git reset --hard origin/main
 
             # ── Ensure .env exists ────────────────────────────────────────────
             if [ ! -f .env ]; then
-              echo "⚠️  WARNING: .env not found! Copying from .env.example"
-              echo "   Please fill in real values in ~/Agentic_Commerce/.env"
+              echo "⚠️  .env not found — copying .env.example as a starting point."
+              echo "   Edit ~/Agentic_Commerce/.env with real secrets before using!"
               cp .env.example .env
             fi
 
-            # ── Deploy with Docker Compose ────────────────────────────────────
-            echo "🐳 Building and starting containers..."
-            docker compose pull --ignore-buildable || true
-            docker compose up -d --build --remove-orphans
+            # ── Rebuild only changed containers (--no-deps keeps others safe) ─
+            echo "🐳 Building containers..."
+            docker compose build --pull
 
-            # ── Wait for health check ─────────────────────────────────────────
-            echo "⏳ Waiting for backend to be healthy..."
-            for i in $(seq 1 15); do
+            echo "🔄 Restarting Agentic Commerce containers only..."
+            docker compose up -d --remove-orphans
+
+            # ── Health check ──────────────────────────────────────────────────
+            echo "⏳ Waiting for backend health check..."
+            for i in $(seq 1 18); do
               STATUS=$(docker inspect --format='{{.State.Health.Status}}' agentic-backend 2>/dev/null || echo "starting")
-              echo "   Attempt $i/15: $STATUS"
+              echo "   [$i/18] agentic-backend: $STATUS"
               if [ "$STATUS" = "healthy" ]; then
-                echo "✅ Backend is healthy!"
+                echo "✅ Backend healthy!"
                 break
+              fi
+              if [ "$i" -eq 18 ]; then
+                echo "❌ Backend did not become healthy in time."
+                docker logs agentic-backend --tail 30
+                exit 1
               fi
               sleep 5
             done
 
-            # ── Prune old images ──────────────────────────────────────────────
+            # ── Clean up old images (safe — only dangling ones) ───────────────
             docker image prune -f || true
 
-            echo "✅ Deployment complete!"
-            echo "🌐 App running at: http://$HOSTNAME"
+            echo ""
+            echo "✅ Agentic Commerce deployed successfully!"
+            echo "   Backend  → http://localhost:$(grep BACKEND_PORT .env | cut -d= -f2 || echo 8001)/health"
+            echo "   Frontend → http://localhost:$(grep FRONTEND_PORT .env | cut -d= -f2 || echo 3001)"
+            echo "   Public   → check your nginx site config"
