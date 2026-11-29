@@ -1,0 +1,67 @@
+name: Deploy to Oracle VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Oracle Cloud VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || '22' }}
+          script: |
+            set -e
+            echo "🚀 Starting deployment of Agentic Commerce..."
+
+            # ── Go to project directory ───────────────────────────────────────
+            PROJECT_DIR=~/Agentic_Commerce
+            if [ ! -d "$PROJECT_DIR" ]; then
+              echo "📥 First-time clone..."
+              git clone https://github.com/atharvgarg18/Agentic_Commerce.git "$PROJECT_DIR"
+            fi
+            cd "$PROJECT_DIR"
+
+            # ── Pull latest code ──────────────────────────────────────────────
+            echo "⬇️  Pulling latest from main..."
+            git fetch origin main
+            git reset --hard origin/main
+
+            # ── Ensure .env exists ────────────────────────────────────────────
+            if [ ! -f .env ]; then
+              echo "⚠️  WARNING: .env not found! Copying from .env.example"
+              echo "   Please fill in real values in ~/Agentic_Commerce/.env"
+              cp .env.example .env
+            fi
+
+            # ── Deploy with Docker Compose ────────────────────────────────────
+            echo "🐳 Building and starting containers..."
+            docker compose pull --ignore-buildable || true
+            docker compose up -d --build --remove-orphans
+
+            # ── Wait for health check ─────────────────────────────────────────
+            echo "⏳ Waiting for backend to be healthy..."
+            for i in $(seq 1 15); do
+              STATUS=$(docker inspect --format='{{.State.Health.Status}}' agentic-backend 2>/dev/null || echo "starting")
+              echo "   Attempt $i/15: $STATUS"
+              if [ "$STATUS" = "healthy" ]; then
+                echo "✅ Backend is healthy!"
+                break
+              fi
+              sleep 5
+            done
+
+            # ── Prune old images ──────────────────────────────────────────────
+            docker image prune -f || true
+
+            echo "✅ Deployment complete!"
+            echo "🌐 App running at: http://$HOSTNAME"

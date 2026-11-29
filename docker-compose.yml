@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+
+  # ── FastAPI Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: agentic-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=sqlite:////app/db/merchant.db
+    volumes:
+      - db_data:/app/db          # Persistent SQLite
+      - ./models:/app/models:ro  # ML models (read-only)
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ── React Frontend ───────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        # This makes the frontend call /api/ paths which nginx proxies to backend
+        VITE_API_URL: ""
+    container_name: agentic-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ── Nginx Reverse Proxy ──────────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: agentic-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"           # For when you add SSL / certbot
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - certbot_www:/var/www/certbot:ro        # For Let's Encrypt
+      - certbot_conf:/etc/letsencrypt:ro       # For Let's Encrypt
+    depends_on:
+      - backend
+      - frontend
+
+volumes:
+  db_data:
+    driver: local
+  certbot_www:
+    driver: local
+  certbot_conf:
+    driver: local

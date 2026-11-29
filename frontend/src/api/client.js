@@ -2,7 +2,10 @@
 
 import axios from "axios";
 
-const BASE = "http://localhost:8000";
+// In production, VITE_API_URL is "" (empty) so all /api/ calls go to the
+// same origin and nginx reverse-proxies them to the backend container.
+// In local dev it falls back to localhost:8000.
+const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 // ── Existing recovery-agent API (unchanged) ───────────────────────────────────
 export const getOpportunities    = ()     => axios.get(`${BASE}/api/opportunities/`);
