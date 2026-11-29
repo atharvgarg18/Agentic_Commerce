@@ -1,0 +1,29 @@
+=== Dataset Statistics ===
+
+Split distribution:
+  train     :  435
+  val       :   84
+  test      :   79
+  total     :  598
+
+Per-intent counts (train / val / test):
+  add_to_cart               train= 47  val=  8  test=  8  total= 63
+  check_availability        train= 38  val=  8  test=  7  total= 53
+  checkout                  train= 26  val=  5  test=  4  total= 35
+  compare_products          train= 39  val=  6  test=  7  total= 52
+  discount_request          train= 26  val=  4  test=  4  total= 34
+  find_alternative          train= 33  val=  7  test=  6  total= 46
+  find_complement           train= 37  val=  7  test=  7  total= 51
+  general_question          train= 16  val=  5  test=  3  total= 24
+  negotiation               train= 37  val=  9  test=  7  total= 53
+  product_details           train= 38  val=  6  test=  8  total= 52
+  product_search            train= 42  val=  9  test=  9  total= 60
+  remove_from_cart          train= 37  val=  7  test=  6  total= 50
+  uncertain                 train= 19  val=  3  test=  3  total= 25
+
+Per source:
+  seed_benchmark           : 14
+  seed_test                : 90
+  synthetic_template       : 494
+
+Seed: 90  Benchmark: 14  Synthetic: 494

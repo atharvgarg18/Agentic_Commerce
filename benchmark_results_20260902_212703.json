@@ -1,0 +1,556 @@
+{
+  "summary": {
+    "benchmark_timestamp": "2026-09-02T21:36:56.515296",
+    "backend_url": "http://localhost:8000",
+    "total_scenarios": 12,
+    "successful_scenarios": 12,
+    "failed_scenarios": 0,
+    "latency_stats_ms": {
+      "min": 5093.6,
+      "max": 108109.8,
+      "mean": 46936.0,
+      "median": 36555.4,
+      "p95": 108109.8
+    },
+    "avg_tool_calls_per_turn": 2.24,
+    "tool_call_frequency": {
+      "search_catalog": 21,
+      "check_inventory": 6,
+      "add_to_cart": 4,
+      "calculate_offer": 4,
+      "get_product": 2,
+      "get_product_bundle": 2,
+      "compare_products": 1,
+      "get_product_alternatives": 1,
+      "create_checkout_order": 1
+    },
+    "providers_seen": [
+      "unknown"
+    ]
+  },
+  "scenario_results": [
+    {
+      "scenario_id": "S01",
+      "scenario_name": "Product Search — simple keyword",
+      "category": "search",
+      "turns": 1,
+      "total_latency_ms": 5093.6,
+      "avg_latency_ms_per_turn": 5093.6,
+      "total_tool_calls": 1,
+      "tools_called": [
+        "search_catalog"
+      ],
+      "avg_tool_calls_per_turn": 1.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I need wireless earbuds under 3000 rupees",
+          "latency_ms": 5093.6,
+          "tool_calls": [
+            "search_catalog"
+          ],
+          "tool_count": 1,
+          "reply_length_chars": 308,
+          "provider": "unknown",
+          "estimated_input_tokens": 10,
+          "estimated_output_tokens": 77,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "scenario_name": "Product Search — category + constraint",
+      "category": "search",
+      "turns": 1,
+      "total_latency_ms": 22868.3,
+      "avg_latency_ms_per_turn": 22868.3,
+      "total_tool_calls": 2,
+      "tools_called": [
+        "search_catalog",
+        "search_catalog"
+      ],
+      "avg_tool_calls_per_turn": 2.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Show me laptops good for programming under 60000",
+          "latency_ms": 22868.3,
+          "tool_calls": [
+            "search_catalog",
+            "search_catalog"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 549,
+          "provider": "unknown",
+          "estimated_input_tokens": 12,
+          "estimated_output_tokens": 137,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "scenario_name": "Product Details — specific product",
+      "category": "details",
+      "turns": 1,
+      "total_latency_ms": 42577.1,
+      "avg_latency_ms_per_turn": 42577.1,
+      "total_tool_calls": 2,
+      "tools_called": [
+        "search_catalog",
+        "get_product"
+      ],
+      "avg_tool_calls_per_turn": 2.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Tell me more about the ProBook Max laptop",
+          "latency_ms": 42577.1,
+          "tool_calls": [
+            "search_catalog",
+            "get_product"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 573,
+          "provider": "unknown",
+          "estimated_input_tokens": 10,
+          "estimated_output_tokens": 143,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_name": "Product Comparison",
+      "category": "comparison",
+      "turns": 1,
+      "total_latency_ms": 14823.0,
+      "avg_latency_ms_per_turn": 14823.0,
+      "total_tool_calls": 3,
+      "tools_called": [
+        "search_catalog",
+        "search_catalog",
+        "compare_products"
+      ],
+      "avg_tool_calls_per_turn": 3.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Compare the ProBook Max and ProBook Lite",
+          "latency_ms": 14823.0,
+          "tool_calls": [
+            "search_catalog",
+            "search_catalog",
+            "compare_products"
+          ],
+          "tool_count": 3,
+          "reply_length_chars": 1148,
+          "provider": "unknown",
+          "estimated_input_tokens": 10,
+          "estimated_output_tokens": 287,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "scenario_name": "Availability Check — in-stock product",
+      "category": "availability",
+      "turns": 1,
+      "total_latency_ms": 28580.6,
+      "avg_latency_ms_per_turn": 28580.6,
+      "total_tool_calls": 2,
+      "tools_called": [
+        "search_catalog",
+        "check_inventory"
+      ],
+      "avg_tool_calls_per_turn": 2.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Is the SonicPods Pro available?",
+          "latency_ms": 28580.6,
+          "tool_calls": [
+            "search_catalog",
+            "check_inventory"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 181,
+          "provider": "unknown",
+          "estimated_input_tokens": 7,
+          "estimated_output_tokens": 45,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "scenario_name": "Availability Check — OOS product",
+      "category": "availability",
+      "turns": 1,
+      "total_latency_ms": 56884.4,
+      "avg_latency_ms_per_turn": 56884.4,
+      "total_tool_calls": 4,
+      "tools_called": [
+        "check_inventory",
+        "search_catalog",
+        "search_catalog",
+        "search_catalog"
+      ],
+      "avg_tool_calls_per_turn": 4.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I want the ArcLight LED Desk Lamp",
+          "latency_ms": 56884.4,
+          "tool_calls": [
+            "check_inventory",
+            "search_catalog",
+            "search_catalog",
+            "search_catalog"
+          ],
+          "tool_count": 4,
+          "reply_length_chars": 208,
+          "provider": "unknown",
+          "estimated_input_tokens": 8,
+          "estimated_output_tokens": 52,
+          "estimated_tool_result_tokens": 2
+        }
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "scenario_name": "Alternative Product",
+      "category": "alternatives",
+      "turns": 2,
+      "total_latency_ms": 28793.8,
+      "avg_latency_ms_per_turn": 14396.9,
+      "total_tool_calls": 2,
+      "tools_called": [
+        "search_catalog",
+        "get_product_alternatives"
+      ],
+      "avg_tool_calls_per_turn": 1.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I'm looking at the ProBook Max",
+          "latency_ms": 15597.7,
+          "tool_calls": [
+            "search_catalog"
+          ],
+          "tool_count": 1,
+          "reply_length_chars": 432,
+          "provider": "unknown",
+          "estimated_input_tokens": 7,
+          "estimated_output_tokens": 108,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 2,
+          "user_message": "It's a bit expensive, what's a cheaper option?",
+          "latency_ms": 13196.1,
+          "tool_calls": [
+            "get_product_alternatives"
+          ],
+          "tool_count": 1,
+          "reply_length_chars": 455,
+          "provider": "unknown",
+          "estimated_input_tokens": 11,
+          "estimated_output_tokens": 113,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "scenario_name": "Complementary Product / Bundle",
+      "category": "cross_sell",
+      "turns": 2,
+      "total_latency_ms": 81052.1,
+      "avg_latency_ms_per_turn": 40526.1,
+      "total_tool_calls": 5,
+      "tools_called": [
+        "search_catalog",
+        "check_inventory",
+        "add_to_cart",
+        "search_catalog",
+        "get_product_bundle"
+      ],
+      "avg_tool_calls_per_turn": 2.5,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I want to buy the ProBook Max",
+          "latency_ms": 37035.1,
+          "tool_calls": [
+            "search_catalog",
+            "check_inventory",
+            "add_to_cart"
+          ],
+          "tool_count": 3,
+          "reply_length_chars": 277,
+          "provider": "unknown",
+          "estimated_input_tokens": 7,
+          "estimated_output_tokens": 69,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 2,
+          "user_message": "What accessories would go well with it?",
+          "latency_ms": 44017.0,
+          "tool_calls": [
+            "search_catalog",
+            "get_product_bundle"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 575,
+          "provider": "unknown",
+          "estimated_input_tokens": 9,
+          "estimated_output_tokens": 143,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "scenario_name": "Add to Cart — direct",
+      "category": "cart",
+      "turns": 2,
+      "total_latency_ms": 91429.6,
+      "avg_latency_ms_per_turn": 45714.8,
+      "total_tool_calls": 6,
+      "tools_called": [
+        "check_inventory",
+        "search_catalog",
+        "add_to_cart",
+        "get_product_bundle",
+        "search_catalog",
+        "add_to_cart"
+      ],
+      "avg_tool_calls_per_turn": 3.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I want to buy SonicPods Pro",
+          "latency_ms": 67817.2,
+          "tool_calls": [
+            "check_inventory",
+            "search_catalog",
+            "add_to_cart",
+            "get_product_bundle"
+          ],
+          "tool_count": 4,
+          "reply_length_chars": 254,
+          "provider": "unknown",
+          "estimated_input_tokens": 6,
+          "estimated_output_tokens": 63,
+          "estimated_tool_result_tokens": 2
+        },
+        {
+          "turn": 2,
+          "user_message": "Yes, add it to my cart",
+          "latency_ms": 23612.4,
+          "tool_calls": [
+            "search_catalog",
+            "add_to_cart"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 149,
+          "provider": "unknown",
+          "estimated_input_tokens": 5,
+          "estimated_output_tokens": 37,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "scenario_name": "Discount Request — simple",
+      "category": "discount",
+      "turns": 2,
+      "total_latency_ms": 52485.6,
+      "avg_latency_ms_per_turn": 26242.8,
+      "total_tool_calls": 4,
+      "tools_called": [
+        "search_catalog",
+        "get_product",
+        "search_catalog",
+        "calculate_offer"
+      ],
+      "avg_tool_calls_per_turn": 2.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Show me the ProBook Max",
+          "latency_ms": 23292.3,
+          "tool_calls": [
+            "search_catalog",
+            "get_product"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 598,
+          "provider": "unknown",
+          "estimated_input_tokens": 5,
+          "estimated_output_tokens": 149,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 2,
+          "user_message": "Can I get a 10% discount?",
+          "latency_ms": 29193.3,
+          "tool_calls": [
+            "search_catalog",
+            "calculate_offer"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 275,
+          "provider": "unknown",
+          "estimated_input_tokens": 6,
+          "estimated_output_tokens": 68,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "scenario_name": "Negotiation — customer asks high, agent negotiates",
+      "category": "negotiation",
+      "turns": 3,
+      "total_latency_ms": 108109.8,
+      "avg_latency_ms_per_turn": 36036.6,
+      "total_tool_calls": 7,
+      "tools_called": [
+        "search_catalog",
+        "check_inventory",
+        "calculate_offer",
+        "search_catalog",
+        "calculate_offer",
+        "search_catalog",
+        "calculate_offer"
+      ],
+      "avg_tool_calls_per_turn": 2.33,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "I want the ProBook Max",
+          "latency_ms": 42739.8,
+          "tool_calls": [
+            "search_catalog",
+            "check_inventory"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 201,
+          "provider": "unknown",
+          "estimated_input_tokens": 5,
+          "estimated_output_tokens": 50,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 2,
+          "user_message": "Give me 30% off",
+          "latency_ms": 40416.9,
+          "tool_calls": [
+            "calculate_offer",
+            "search_catalog",
+            "calculate_offer"
+          ],
+          "tool_count": 3,
+          "reply_length_chars": 130,
+          "provider": "unknown",
+          "estimated_input_tokens": 3,
+          "estimated_output_tokens": 32,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 3,
+          "user_message": "What about 15%?",
+          "latency_ms": 24953.1,
+          "tool_calls": [
+            "search_catalog",
+            "calculate_offer"
+          ],
+          "tool_count": 2,
+          "reply_length_chars": 168,
+          "provider": "unknown",
+          "estimated_input_tokens": 3,
+          "estimated_output_tokens": 42,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S12",
+      "scenario_name": "Checkout Flow",
+      "category": "checkout",
+      "turns": 2,
+      "total_latency_ms": 30533.7,
+      "avg_latency_ms_per_turn": 15266.9,
+      "total_tool_calls": 4,
+      "tools_called": [
+        "check_inventory",
+        "search_catalog",
+        "add_to_cart",
+        "create_checkout_order"
+      ],
+      "avg_tool_calls_per_turn": 2.0,
+      "provider": "unknown",
+      "error": null,
+      "turn_details": [
+        {
+          "turn": 1,
+          "user_message": "Add SonicPods Pro to my cart",
+          "latency_ms": 24668.2,
+          "tool_calls": [
+            "check_inventory",
+            "search_catalog",
+            "add_to_cart"
+          ],
+          "tool_count": 3,
+          "reply_length_chars": 112,
+          "provider": "unknown",
+          "estimated_input_tokens": 7,
+          "estimated_output_tokens": 28,
+          "estimated_tool_result_tokens": 1
+        },
+        {
+          "turn": 2,
+          "user_message": "I want to pay now",
+          "latency_ms": 5865.5,
+          "tool_calls": [
+            "create_checkout_order"
+          ],
+          "tool_count": 1,
+          "reply_length_chars": 105,
+          "provider": "unknown",
+          "estimated_input_tokens": 4,
+          "estimated_output_tokens": 26,
+          "estimated_tool_result_tokens": 1
+        }
+      ]
+    }
+  ]
+}

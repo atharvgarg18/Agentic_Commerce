@@ -1,0 +1,15 @@
+[
+  "add_to_cart",
+  "check_availability",
+  "checkout",
+  "compare_products",
+  "discount_request",
+  "find_alternative",
+  "find_complement",
+  "general_question",
+  "negotiation",
+  "product_details",
+  "product_search",
+  "remove_from_cart",
+  "uncertain"
+]

@@ -1,0 +1,274 @@
+{
+  "rules": {
+    "metrics": {
+      "per_class": {
+        "add_to_cart": {
+          "precision": 0.667,
+          "recall": 0.25,
+          "f1": 0.364,
+          "support": 8
+        },
+        "check_availability": {
+          "precision": 1.0,
+          "recall": 0.857,
+          "f1": 0.923,
+          "support": 7
+        },
+        "checkout": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "compare_products": {
+          "precision": 1.0,
+          "recall": 0.429,
+          "f1": 0.6,
+          "support": 7
+        },
+        "discount_request": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "find_alternative": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "support": 6
+        },
+        "find_complement": {
+          "precision": 1.0,
+          "recall": 0.429,
+          "f1": 0.6,
+          "support": 7
+        },
+        "general_question": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "negotiation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "product_details": {
+          "precision": 0.833,
+          "recall": 0.625,
+          "f1": 0.714,
+          "support": 8
+        },
+        "product_search": {
+          "precision": 0.75,
+          "recall": 0.667,
+          "f1": 0.706,
+          "support": 9
+        },
+        "remove_from_cart": {
+          "precision": 1.0,
+          "recall": 0.167,
+          "f1": 0.286,
+          "support": 6
+        },
+        "uncertain": {
+          "precision": 0.068,
+          "recall": 1.0,
+          "f1": 0.128,
+          "support": 3
+        }
+      },
+      "macro_precision": 0.717,
+      "macro_recall": 0.417,
+      "macro_f1": 0.445,
+      "accuracy": 0.43
+    },
+    "latency_ms": 0.547172151976766
+  },
+  "tier2": {
+    "metrics": {
+      "per_class": {
+        "add_to_cart": {
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.778,
+          "support": 8
+        },
+        "check_availability": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.933,
+          "support": 7
+        },
+        "checkout": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.889,
+          "support": 4
+        },
+        "compare_products": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "discount_request": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "find_alternative": {
+          "precision": 0.5,
+          "recall": 0.333,
+          "f1": 0.4,
+          "support": 6
+        },
+        "find_complement": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.933,
+          "support": 7
+        },
+        "general_question": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "negotiation": {
+          "precision": 0.778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "support": 7
+        },
+        "product_details": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769,
+          "support": 8
+        },
+        "product_search": {
+          "precision": 0.778,
+          "recall": 0.778,
+          "f1": 0.778,
+          "support": 9
+        },
+        "remove_from_cart": {
+          "precision": 0.833,
+          "recall": 0.833,
+          "f1": 0.833,
+          "support": 6
+        },
+        "uncertain": {
+          "precision": 0.667,
+          "recall": 0.667,
+          "f1": 0.667,
+          "support": 3
+        }
+      },
+      "macro_precision": 0.812,
+      "macro_recall": 0.784,
+      "macro_f1": 0.777,
+      "accuracy": 0.81
+    },
+    "latency_ms": 4.64955569623271
+  },
+  "cascade": {
+    "metrics": {
+      "per_class": {
+        "add_to_cart": {
+          "precision": 0.636,
+          "recall": 0.875,
+          "f1": 0.737,
+          "support": 8
+        },
+        "check_availability": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.933,
+          "support": 7
+        },
+        "checkout": {
+          "precision": 0.667,
+          "recall": 0.5,
+          "f1": 0.571,
+          "support": 4
+        },
+        "compare_products": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "discount_request": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "find_alternative": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "support": 6
+        },
+        "find_complement": {
+          "precision": 1.0,
+          "recall": 0.857,
+          "f1": 0.923,
+          "support": 7
+        },
+        "general_question": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "negotiation": {
+          "precision": 1.0,
+          "recall": 0.857,
+          "f1": 0.923,
+          "support": 7
+        },
+        "product_details": {
+          "precision": 0.857,
+          "recall": 0.75,
+          "f1": 0.8,
+          "support": 8
+        },
+        "product_search": {
+          "precision": 0.8,
+          "recall": 0.889,
+          "f1": 0.842,
+          "support": 9
+        },
+        "remove_from_cart": {
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "support": 6
+        },
+        "uncertain": {
+          "precision": 0.25,
+          "recall": 0.667,
+          "f1": 0.364,
+          "support": 3
+        }
+      },
+      "macro_precision": 0.833,
+      "macro_recall": 0.755,
+      "macro_f1": 0.763,
+      "accuracy": 0.797
+    },
+    "latency_ms": 4.072387341636121,
+    "routing": {
+      "tier2": 22,
+      "tier1": 18,
+      "fallback_llm": 39
+    }
+  }
+}

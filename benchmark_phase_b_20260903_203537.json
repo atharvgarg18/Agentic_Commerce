@@ -1,0 +1,402 @@
+{
+  "benchmark_phase": "Phase B — Deterministic Parser",
+  "timestamp": "2026-09-03T20:35:37.259010",
+  "baseline_reference": "benchmark_baseline_20260902.json",
+  "parser_type": "deterministic_rule_based",
+  "summary": {
+    "total_scenarios": 14,
+    "correct": 11,
+    "accuracy": 0.786,
+    "certain_classifications": 13,
+    "llm_rounds_avoided": 15,
+    "llm_rounds_total": 46,
+    "avoidance_rate": 0.326,
+    "latency_ms": {
+      "min": 0.5618,
+      "max": 6.9066,
+      "mean": 1.587
+    }
+  },
+  "scenario_results": [
+    {
+      "scenario_id": "S01",
+      "scenario_name": "Product Search — simple keyword",
+      "message": "I need wireless earbuds under 3000 rupees",
+      "expected_intent": "product_search",
+      "got_intent": "product_search",
+      "intent_correct": true,
+      "expected_local": true,
+      "got_local": true,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 0.75,
+      "is_certain": true,
+      "entities": {
+        "category": "Audio",
+        "price_max": 3000.0
+      },
+      "matched_rules": [
+        "i_need_noun"
+      ],
+      "parse_ms": 6.9066,
+      "reasoning": "product_search: structured constraints found (category, price_max)",
+      "routing_note": "Has category + price_max → structured SQL → no LLM needed",
+      "baseline_llm_rounds": 2,
+      "baseline_total_ms": 5094,
+      "llm_rounds_avoided": 2
+    },
+    {
+      "scenario_id": "S02",
+      "scenario_name": "Product Search — category + constraint",
+      "message": "Show me laptops good for programming under 60000",
+      "expected_intent": "product_search",
+      "got_intent": "product_search",
+      "intent_correct": true,
+      "expected_local": true,
+      "got_local": true,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 0.8,
+      "is_certain": true,
+      "entities": {
+        "category": "Laptops",
+        "price_max": 60000.0,
+        "use_cases": [
+          "programming"
+        ]
+      },
+      "matched_rules": [
+        "show_me"
+      ],
+      "parse_ms": 1.6978,
+      "reasoning": "product_search: structured constraints found (category, price_max, use_cases)",
+      "routing_note": "Has category + price_max + use_case → structured SQL → no LLM needed",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 22868,
+      "llm_rounds_avoided": 3
+    },
+    {
+      "scenario_id": "S03",
+      "scenario_name": "Product Details — specific product",
+      "message": "Tell me more about the ProBook Max laptop",
+      "expected_intent": "product_details",
+      "got_intent": "product_details",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {
+        "category": "Laptops",
+        "product_name": "probook max",
+        "product_id": 1
+      },
+      "matched_rules": [
+        "tell_me_more",
+        "more_about"
+      ],
+      "parse_ms": 1.0064,
+      "reasoning": "product_details requires LLM for conversational response",
+      "routing_note": "product_details always needs LLM for natural language summary",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 42577,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_name": "Product Comparison",
+      "message": "Compare the ProBook Max and ProBook Lite",
+      "expected_intent": "compare_products",
+      "got_intent": "compare_products",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 0.9,
+      "is_certain": true,
+      "entities": {
+        "product_name": "probook max",
+        "product_id": 1
+      },
+      "matched_rules": [
+        "compare_explicit"
+      ],
+      "parse_ms": 1.3932,
+      "reasoning": "compare_products requires LLM for conversational response",
+      "routing_note": "compare_products: data retrieval local, narrative needs LLM",
+      "baseline_llm_rounds": 4,
+      "baseline_total_ms": 14823,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S05",
+      "scenario_name": "Availability Check — in-stock product",
+      "message": "Is the SonicPods Pro available?",
+      "expected_intent": "check_availability",
+      "got_intent": "check_availability",
+      "intent_correct": true,
+      "expected_local": true,
+      "got_local": true,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {
+        "brand": "SonicPods",
+        "product_name": "sonicpods pro",
+        "product_id": 4
+      },
+      "matched_rules": [
+        "is_named_available",
+        "available_bare"
+      ],
+      "parse_ms": 0.6914,
+      "reasoning": "check_availability: product identified, direct DB lookup possible",
+      "routing_note": "Named product → DB lookup → boolean answer → template reply",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 28581,
+      "llm_rounds_avoided": 3
+    },
+    {
+      "scenario_id": "S06",
+      "scenario_name": "Availability Check — OOS product",
+      "message": "I want the ArcLight LED Desk Lamp",
+      "expected_intent": "product_search",
+      "got_intent": "product_details",
+      "intent_correct": false,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": false,
+      "confidence": 0.75,
+      "is_certain": true,
+      "entities": {
+        "category": "Lighting",
+        "brand": "ArcLight",
+        "product_name": "arclight led desk lamp",
+        "product_id": 7
+      },
+      "matched_rules": [
+        "i_want_the"
+      ],
+      "parse_ms": 1.0163,
+      "reasoning": "product_details requires LLM for conversational response",
+      "routing_note": "OOS + alternatives: catalog must be loaded for product resolution; fallback needed",
+      "baseline_llm_rounds": 5,
+      "baseline_total_ms": 56884,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S07_T1",
+      "scenario_name": "Alternative Product — turn 1",
+      "message": "I'm looking at the ProBook Max",
+      "expected_intent": "product_search",
+      "got_intent": "product_details",
+      "intent_correct": false,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": false,
+      "confidence": 0.8,
+      "is_certain": true,
+      "entities": {
+        "product_name": "probook max",
+        "product_id": 1
+      },
+      "matched_rules": [
+        "looking_at"
+      ],
+      "parse_ms": 0.5618,
+      "reasoning": "product_details requires LLM for conversational response",
+      "routing_note": "Vague product mention without search intent → LLM for context",
+      "baseline_llm_rounds": 2,
+      "baseline_total_ms": 0,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S07_T2",
+      "scenario_name": "Alternative Product — turn 2",
+      "message": "It's a bit expensive, what's a cheaper option?",
+      "expected_intent": "find_alternative",
+      "got_intent": "find_alternative",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 0.85,
+      "is_certain": true,
+      "entities": {},
+      "matched_rules": [
+        "cheaper_option"
+      ],
+      "parse_ms": 1.6733,
+      "reasoning": "find_alternative: no reference product — need LLM",
+      "routing_note": "find_alternative without resolved product_id → needs LLM + history",
+      "baseline_llm_rounds": 2,
+      "baseline_total_ms": 28794,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S08_T2",
+      "scenario_name": "Bundle / Complement — turn 2",
+      "message": "What accessories would go well with it?",
+      "expected_intent": "find_complement",
+      "got_intent": "find_complement",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 0.9,
+      "is_certain": true,
+      "entities": {},
+      "matched_rules": [
+        "accessories"
+      ],
+      "parse_ms": 1.4435,
+      "reasoning": "find_complement: no anchor product — need LLM",
+      "routing_note": "Pronoun 'it' requires conversation history → LLM for reference resolution",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 0,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S09_T2",
+      "scenario_name": "Add to Cart — direct",
+      "message": "Yes, add it to my cart",
+      "expected_intent": "add_to_cart",
+      "got_intent": "add_to_cart",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {},
+      "matched_rules": [
+        "add_pronoun",
+        "add_to_cart_explicit",
+        "add_named_to_cart",
+        "yes_add",
+        "add_bare"
+      ],
+      "parse_ms": 1.0422,
+      "reasoning": "add_to_cart: product not identified — need LLM to interpret reference",
+      "routing_note": "Pronoun 'it' — needs conversation history for product reference",
+      "baseline_llm_rounds": 4,
+      "baseline_total_ms": 91430,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S09_T2_explicit",
+      "scenario_name": "Add to Cart — explicit product name",
+      "message": "Add SonicPods Pro to my cart",
+      "expected_intent": "add_to_cart",
+      "got_intent": "add_to_cart",
+      "intent_correct": true,
+      "expected_local": true,
+      "got_local": true,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {
+        "brand": "SonicPods",
+        "product_name": "sonicpods pro",
+        "product_id": 4
+      },
+      "matched_rules": [
+        "add_named_to_cart",
+        "add_bare"
+      ],
+      "parse_ms": 0.893,
+      "reasoning": "add_to_cart: product identified, direct cart add possible",
+      "routing_note": "Explicit product name → product_id resolved → direct cart add",
+      "baseline_llm_rounds": 4,
+      "baseline_total_ms": 0,
+      "llm_rounds_avoided": 4
+    },
+    {
+      "scenario_id": "S10_T2",
+      "scenario_name": "Discount Request",
+      "message": "Can I get a 10% discount?",
+      "expected_intent": "discount_request",
+      "got_intent": "discount_request",
+      "intent_correct": true,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {
+        "discount_percent": 10.0
+      },
+      "matched_rules": [
+        "explicit_percent_off",
+        "discount_bare"
+      ],
+      "parse_ms": 1.5692,
+      "reasoning": "discount_request: computation local but negotiation phrasing needs LLM (Phase H)",
+      "routing_note": "discount_percent extracted; calculate_offer is local but LLM needed for natural negotiation reply (Phase H)",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 52486,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S11_T3",
+      "scenario_name": "Negotiation — counter offer",
+      "message": "What about 15%?",
+      "expected_intent": "discount_request",
+      "got_intent": "uncertain",
+      "intent_correct": false,
+      "expected_local": false,
+      "got_local": false,
+      "local_correct": true,
+      "overall_correct": false,
+      "confidence": 0.0,
+      "is_certain": false,
+      "entities": {
+        "discount_percent": 15.0
+      },
+      "matched_rules": [],
+      "parse_ms": 1.0326,
+      "reasoning": "intent uncertain (conf=0.00) — LLM fallback",
+      "routing_note": "Negotiation: context-dependent, needs LLM",
+      "baseline_llm_rounds": 5,
+      "baseline_total_ms": 108110,
+      "llm_rounds_avoided": 0
+    },
+    {
+      "scenario_id": "S12_T2",
+      "scenario_name": "Checkout",
+      "message": "I want to pay now",
+      "expected_intent": "checkout",
+      "got_intent": "checkout",
+      "intent_correct": true,
+      "expected_local": true,
+      "got_local": true,
+      "local_correct": true,
+      "overall_correct": true,
+      "confidence": 1.0,
+      "is_certain": true,
+      "entities": {},
+      "matched_rules": [
+        "want_to_pay",
+        "pay_now",
+        "pay_bare"
+      ],
+      "parse_ms": 1.29,
+      "reasoning": "checkout: explicit payment intent, no entity needed",
+      "routing_note": "Explicit checkout intent → create_checkout_order directly → template reply",
+      "baseline_llm_rounds": 3,
+      "baseline_total_ms": 30534,
+      "llm_rounds_avoided": 3
+    }
+  ]
+}
