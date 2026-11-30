@@ -43,35 +43,44 @@ jobs:
               cp .env.example .env
             fi
 
-            # ── Rebuild only changed containers (--no-deps keeps others safe) ─
+            # ── Rebuild only changed containers ──────────────────────────────
             echo "🐳 Building containers..."
-            docker compose build --pull
+            sudo docker compose build
 
-            echo "🔄 Restarting Agentic Commerce containers only..."
-            docker compose up -d --remove-orphans
+            echo "🔄 Restarting Agentic Commerce containers..."
+            sudo docker compose down --remove-orphans
+            sudo docker compose up -d backend
 
-            # ── Health check ──────────────────────────────────────────────────
-            echo "⏳ Waiting for backend health check..."
-            for i in $(seq 1 18); do
-              STATUS=$(docker inspect --format='{{.State.Health.Status}}' agentic-backend 2>/dev/null || echo "starting")
-              echo "   [$i/18] agentic-backend: $STATUS"
+            # ── Wait for backend health ────────────────────────────────────────
+            echo "⏳ Waiting for backend to become healthy (up to 3 min)..."
+            for i in $(seq 1 36); do
+              STATUS=$(sudo docker inspect --format='{{.State.Health.Status}}' agentic-backend 2>/dev/null || echo "starting")
+              echo "   [$i/36] agentic-backend: $STATUS"
               if [ "$STATUS" = "healthy" ]; then
                 echo "✅ Backend healthy!"
                 break
               fi
-              if [ "$i" -eq 18 ]; then
+              if [ "$i" -eq 36 ]; then
                 echo "❌ Backend did not become healthy in time."
-                docker logs agentic-backend --tail 30
+                sudo docker logs agentic-backend --tail 40
                 exit 1
               fi
               sleep 5
             done
 
-            # ── Clean up old images (safe — only dangling ones) ───────────────
-            docker image prune -f || true
+            # ── Start frontend ────────────────────────────────────────────────
+            sudo docker compose up -d frontend
+
+            # ── Seed database (idempotent — skips if already seeded) ──────────
+            echo "🌱 Running database seed (idempotent)..."
+            sudo docker exec -w /app agentic-backend python -c \
+              "from backend.db.seed import run_seed; run_seed()" || true
+
+            # ── Clean up old images ───────────────────────────────────────────
+            sudo docker image prune -f || true
 
             echo ""
             echo "✅ Agentic Commerce deployed successfully!"
-            echo "   Backend  → http://localhost:$(grep BACKEND_PORT .env | cut -d= -f2 || echo 8001)/health"
-            echo "   Frontend → http://localhost:$(grep FRONTEND_PORT .env | cut -d= -f2 || echo 3001)"
-            echo "   Public   → check your nginx site config"
+            echo "   Health  → http://137.23.41.57/health"
+            echo "   App     → http://137.23.41.57"
+            echo "   Docs    → http://137.23.41.57/docs"
