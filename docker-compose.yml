@@ -1,5 +1,3 @@
-version: "3.9"
-
 # ── Agentic Commerce — Docker Compose ────────────────────────────────────────
 # Designed to co-exist with other apps (LMS, etc.) on the same VPS.
 # We do NOT bind ports 80/443 — the host nginx handles all traffic.
