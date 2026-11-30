@@ -17,6 +17,10 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# Install gosu for privilege dropping in entrypoint
+RUN apt-get update && apt-get install -y --no-install-recommends gosu && \
+    rm -rf /var/lib/apt/lists/*
+
 # Copy installed packages from builder
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
@@ -27,11 +31,14 @@ COPY models/  ./models/
 COPY data/    ./data/
 
 # SQLite data directory (mounted as volume in production)
-RUN mkdir -p /app/data
+RUN mkdir -p /app/db
 
-# Non-root user for security
+# Non-root user for security (entrypoint runs as root briefly to chown volume)
 RUN useradd -m -u 1001 appuser && chown -R appuser:appuser /app
-USER appuser
+
+# Entrypoint: fixes /app/db ownership then drops to appuser
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 EXPOSE 8000
 
@@ -39,4 +46,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=15s --start-period=90s --retries=5 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
 
-CMD ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+# Run as root so entrypoint can chown; entrypoint drops to appuser via gosu
+CMD ["/entrypoint.sh"]
